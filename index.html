@@ -1,0 +1,2191 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_77cdeab3db33c338ed406e0ffbfc93ad {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+<div style="
+position: fixed;
+bottom: 30px;
+left: 30px;
+width: 315px;
+z-index: 999999;
+background: white;
+border: 1px solid #cfcfcf;
+border-radius: 10px;
+padding: 12px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+font-size: 13px;
+line-height: 1.45;">
+  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeIAAACCCAYAAACaastNAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA3hpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuNi1jMDE0IDc5LjE1Njc5NywgMjAxNC8wOC8yMC0wOTo1MzowMiAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDoxOTRjNTAxNS1kZjZlLTRiYzYtODc1YS01M2IzM2RhYWM4NzUiIHhtcE1NOkRvY3VtZW50SUQ9InhtcC5kaWQ6RURCMTlGODkxQzA1MTFFNUFEODY4MDI2NTFGREU1MkIiIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6RURCMTlGODgxQzA1MTFFNUFEODY4MDI2NTFGREU1MkIiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENDIDIwMTQgKE1hY2ludG9zaCkiPiA8eG1wTU06RGVyaXZlZEZyb20gc3RSZWY6aW5zdGFuY2VJRD0ieG1wLmlpZDo3NDc0MDhmOS05M2M4LTQ2OWQtOWRjYy1iZjlhNzE0MjUwYzMiIHN0UmVmOmRvY3VtZW50SUQ9InhtcC5kaWQ6MTk0YzUwMTUtZGY2ZS00YmM2LTg3NWEtNTNiMzNkYWFjODc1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" style="width:230px; display:block; margin:0 auto 10px auto;">
+
+  <div style="font-weight:bold; margin-bottom:8px;">School Count: 104</div>
+
+  <div style="margin-bottom:6px;">
+    <span style="background:#0067B1;width:11px;height:11px;display:inline-block;border-radius:50%;margin-right:8px;"></span>
+    Empower FCU Locations (21)
+  </div>
+
+  <div style="margin-bottom:6px;">
+    <span style="background:#C69214;width:11px;height:11px;display:inline-block;border-radius:50%;margin-right:8px;"></span>
+    High Schools (59)
+  </div>
+
+  <div style="margin-bottom:8px;">
+    <span style="background:#000000;width:11px;height:11px;display:inline-block;border-radius:50%;margin-right:8px;"></span>
+    Middle Schools (45)
+  </div>
+
+  <div style="margin-top:8px; color:#555;">Use the layer control in the top right to toggle high and middle schools.</div>
+</div>
+    
+            <div class="folium-map" id="map_77cdeab3db33c338ed406e0ffbfc93ad" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_77cdeab3db33c338ed406e0ffbfc93ad = L.map(
+                "map_77cdeab3db33c338ed406e0ffbfc93ad",
+                {
+                    center: [42.91522932, -77.166634808],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 8,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_dff085c7f7137820eec688bd8e041ae2 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_dff085c7f7137820eec688bd8e041ae2.addTo(map_77cdeab3db33c338ed406e0ffbfc93ad);
+        
+    
+            var feature_group_2a75bdab816529cc888897b6b1830030 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_43c9949f314dbd29eade9a7e1bec0fc1 = L.circleMarker(
+                [42.932864, -76.569519],
+                {"bubblingMouseEvents": true, "color": "#0067B1", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0067B1", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 7, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_2a75bdab816529cc888897b6b1830030);
+        
+    
+            circle_marker_43c9949f314dbd29eade9a7e1bec0fc1.bindTooltip(
+                `<div>
+                     Auburn<br>65 State Street, Auburn
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_15d058af8cd0ce43eebb3d4722e73058 = L.circleMarker(
+                [43.15942, -76.331373],
+                {"bubblingMouseEvents": true, "color": "#0067B1", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0067B1", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 7, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_2a75bdab816529cc888897b6b1830030);
+        
+    
+            circle_marker_15d058af8cd0ce43eebb3d4722e73058.bindTooltip(
+                `<div>
+                     Baldwinsville<br>15 E. Genesee Street, Baldwinsville
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ad2f835ef65a4311126854a448224453 = L.circleMarker(
+                [42.101443, -75.926622],
+                {"bubblingMouseEvents": true, "color": "#0067B1", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0067B1", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 7, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_2a75bdab816529cc888897b6b1830030);
+        
+    
+            circle_marker_ad2f835ef65a4311126854a448224453.bindTooltip(
+                `<div>
+                     Binghamton<br>120 Main Street, Binghamton
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4494eaa9cdcfc900cd6f869e063ab1c0 = L.circleMarker(
+                [42.901018, -77.270152],
+                {"bubblingMouseEvents": true, "color": "#0067B1", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0067B1", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 7, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_2a75bdab816529cc888897b6b1830030);
+        
+    
+            circle_marker_4494eaa9cdcfc900cd6f869e063ab1c0.bindTooltip(
+                `<div>
+                     Canandaigua<br>400 Fort Hill Avenue, Canandaigua
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dd3394baa2819f3f2312ca452b04876b = L.circleMarker(
+                [43.287871, -76.13172],
+                {"bubblingMouseEvents": true, "color": "#0067B1", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0067B1", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 7, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_2a75bdab816529cc888897b6b1830030);
+        
+    
+            circle_marker_dd3394baa2819f3f2312ca452b04876b.bindTooltip(
+                `<div>
+                     Central Square<br>3056 East Avenue, Central Square
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0e97fc29093c51e76df32b4da849945f = L.circleMarker(
+                [42.909518, -78.735971],
+                {"bubblingMouseEvents": true, "color": "#0067B1", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0067B1", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 7, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_2a75bdab816529cc888897b6b1830030);
+        
+    
+            circle_marker_0e97fc29093c51e76df32b4da849945f.bindTooltip(
+                `<div>
+                     Cheektowaga<br>2690 Walden Avenue, Cheektowaga
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9426c440b98dfefc5c12022397d11ca2 = L.circleMarker(
+                [43.046524, -75.86588],
+                {"bubblingMouseEvents": true, "color": "#0067B1", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0067B1", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 7, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_2a75bdab816529cc888897b6b1830030);
+        
+    
+            circle_marker_9426c440b98dfefc5c12022397d11ca2.bindTooltip(
+                `<div>
+                     Chittenango<br>278 Genesee Street, Chittenango
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_771b52baed749163b4dc6f9ae3e26bf4 = L.circleMarker(
+                [43.175853, -76.118692],
+                {"bubblingMouseEvents": true, "color": "#0067B1", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0067B1", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 7, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_2a75bdab816529cc888897b6b1830030);
+        
+    
+            circle_marker_771b52baed749163b4dc6f9ae3e26bf4.bindTooltip(
+                `<div>
+                     Cicero<br>5791 E. Seymour Street (Route 31), Cicero
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d9bffd93c66f4e314ab7dd8e2a12600a = L.circleMarker(
+                [43.075693, -76.076764],
+                {"bubblingMouseEvents": true, "color": "#0067B1", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0067B1", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 7, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_2a75bdab816529cc888897b6b1830030);
+        
+    
+            circle_marker_d9bffd93c66f4e314ab7dd8e2a12600a.bindTooltip(
+                `<div>
+                     East Syracuse<br>900 Kinne Street, East Syracuse
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_12ad6e3b6ac4b3da470573c71c84ead6 = L.circleMarker(
+                [42.090751, -76.809039],
+                {"bubblingMouseEvents": true, "color": "#0067B1", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0067B1", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 7, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_2a75bdab816529cc888897b6b1830030);
+        
+    
+            circle_marker_12ad6e3b6ac4b3da470573c71c84ead6.bindTooltip(
+                `<div>
+                     Elmira<br>351 N. Main Street, Elmira
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e812935ed5a42363cb9333624c8553b6 = L.circleMarker(
+                [43.028913, -76.017073],
+                {"bubblingMouseEvents": true, "color": "#0067B1", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0067B1", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 7, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_2a75bdab816529cc888897b6b1830030);
+        
+    
+            circle_marker_e812935ed5a42363cb9333624c8553b6.bindTooltip(
+                `<div>
+                     Fayetteville<br>7320 E. Genesee Street, Fayetteville
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e06455714049b1c924d0f591d6bdd747 = L.circleMarker(
+                [43.313424, -76.406807],
+                {"bubblingMouseEvents": true, "color": "#0067B1", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0067B1", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 7, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_2a75bdab816529cc888897b6b1830030);
+        
+    
+            circle_marker_e06455714049b1c924d0f591d6bdd747.bindTooltip(
+                `<div>
+                     Fulton East<br>520 S. Second Street, Fulton
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_49cdbc8486786dd845630a4fb6f623a8 = L.circleMarker(
+                [42.122242, -75.978938],
+                {"bubblingMouseEvents": true, "color": "#0067B1", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0067B1", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 7, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_2a75bdab816529cc888897b6b1830030);
+        
+    
+            circle_marker_49cdbc8486786dd845630a4fb6f623a8.bindTooltip(
+                `<div>
+                     Johnson City<br>760 Harry L. Drive, Johnson City
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ba6420781c5d9a8f4c3db626183e0ffa = L.circleMarker(
+                [43.14183, -76.206268],
+                {"bubblingMouseEvents": true, "color": "#0067B1", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0067B1", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 7, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_2a75bdab816529cc888897b6b1830030);
+        
+    
+            circle_marker_ba6420781c5d9a8f4c3db626183e0ffa.bindTooltip(
+                `<div>
+                     Liverpool<br>7670 Morgan Road, Liverpool
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_683ba2b1f33906b490e69083bb27171f = L.circleMarker(
+                [43.12134, -76.162812],
+                {"bubblingMouseEvents": true, "color": "#0067B1", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0067B1", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 7, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_2a75bdab816529cc888897b6b1830030);
+        
+    
+            circle_marker_683ba2b1f33906b490e69083bb27171f.bindTooltip(
+                `<div>
+                     North Medical Center<br>5112 W. Taft Road, Suite B, Liverpool
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_71bbd810833cefe23392dd4217a60784 = L.circleMarker(
+                [43.463344, -76.486107],
+                {"bubblingMouseEvents": true, "color": "#0067B1", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0067B1", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 7, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_2a75bdab816529cc888897b6b1830030);
+        
+    
+            circle_marker_71bbd810833cefe23392dd4217a60784.bindTooltip(
+                `<div>
+                     Oswego<br>100 George Street, Oswego
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_19898e96daf9bc9a7c6a4a97351f09ea = L.circleMarker(
+                [42.926617, -74.54472],
+                {"bubblingMouseEvents": true, "color": "#0067B1", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0067B1", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 7, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_2a75bdab816529cc888897b6b1830030);
+        
+    
+            circle_marker_19898e96daf9bc9a7c6a4a97351f09ea.bindTooltip(
+                `<div>
+                     Palatine Bridge<br>121 Palatine Plaza, Palatine Bridge
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7f8f3354019505667fef750b9803fb3f = L.circleMarker(
+                [43.049188, -76.161797],
+                {"bubblingMouseEvents": true, "color": "#0067B1", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0067B1", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 7, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_2a75bdab816529cc888897b6b1830030);
+        
+    
+            circle_marker_7f8f3354019505667fef750b9803fb3f.bindTooltip(
+                `<div>
+                     Syracuse (Erie Blvd)<br>515 Erie Boulevard West, Syracuse
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1e4777d5a0013c2ec5766f4211999b8c = L.circleMarker(
+                [43.047145, -76.239275],
+                {"bubblingMouseEvents": true, "color": "#0067B1", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0067B1", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 7, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_2a75bdab816529cc888897b6b1830030);
+        
+    
+            circle_marker_1e4777d5a0013c2ec5766f4211999b8c.bindTooltip(
+                `<div>
+                     Fairmount<br>3700 W. Genesee Street, Syracuse
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fb0116aa083933d39f0b51d7a823f4ab = L.circleMarker(
+                [43.087199, -75.261358],
+                {"bubblingMouseEvents": true, "color": "#0067B1", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0067B1", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 7, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_2a75bdab816529cc888897b6b1830030);
+        
+    
+            circle_marker_fb0116aa083933d39f0b51d7a823f4ab.bindTooltip(
+                `<div>
+                     Utica<br>1928 Genesee Street, Utica
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e2f65bea02e2c070115b260af4e712b9 = L.circleMarker(
+                [42.956009, -78.877685],
+                {"bubblingMouseEvents": true, "color": "#0067B1", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0067B1", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 7, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_2a75bdab816529cc888897b6b1830030);
+        
+    
+            circle_marker_e2f65bea02e2c070115b260af4e712b9.bindTooltip(
+                `<div>
+                     Buffalo<br>2141 Elmwood Ave, Buffalo
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_2a75bdab816529cc888897b6b1830030.addTo(map_77cdeab3db33c338ed406e0ffbfc93ad);
+        
+    
+            var feature_group_ec31fa4a707934cbf18ce5d22e8c0d59 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_81989c900e0a1e547e3e60e7c63ce5ea = L.circleMarker(
+                [42.9102, -76.5499],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_81989c900e0a1e547e3e60e7c63ce5ea.bindTooltip(
+                `<div>
+                     AUBURN HIGH SCHOOL<br>Enrollment: 1,183
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ae0e93896196d2e11298e0d8d083f6ef = L.circleMarker(
+                [43.163594, -76.333119],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_ae0e93896196d2e11298e0d8d083f6ef.bindTooltip(
+                `<div>
+                     CHARLES W BAKER HIGH SCHOOL<br>Enrollment: 1,281
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8036a2b4e3087e382653e3721fc06de9 = L.circleMarker(
+                [42.0984, -75.9192],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_8036a2b4e3087e382653e3721fc06de9.bindTooltip(
+                `<div>
+                     BINGHAMTON HIGH SCHOOL<br>Enrollment: 1,341
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_edb29ef01553a0431d9cbccf8bcd6059 = L.circleMarker(
+                [42.1345, -75.9686],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_edb29ef01553a0431d9cbccf8bcd6059.bindTooltip(
+                `<div>
+                     JOHNSON CITY SENIOR HIGH SCHOOL<br>Enrollment: 729
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_058cfe6af4318382897c47595d08821f = L.circleMarker(
+                [43.281798, -76.150206],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_058cfe6af4318382897c47595d08821f.bindTooltip(
+                `<div>
+                     PAUL V MOORE HIGH SCHOOL<br>Enrollment: 1,101
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_92a15b23328c6f33e360a528c3af831c = L.circleMarker(
+                [42.9114, -78.7566],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_92a15b23328c6f33e360a528c3af831c.bindTooltip(
+                `<div>
+                     CHEEKTOWAGA HIGH SCHOOL<br>Enrollment: 705
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4f108fd08ddad4fea7e9689eb37a7ea2 = L.circleMarker(
+                [42.89646, -78.69576],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_4f108fd08ddad4fea7e9689eb37a7ea2.bindTooltip(
+                `<div>
+                     DEPEW HIGH SCHOOL<br>Enrollment: 545
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9a47453d867a14997b1331da05611364 = L.circleMarker(
+                [42.8763, -78.7749],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_9a47453d867a14997b1331da05611364.bindTooltip(
+                `<div>
+                     JOHN F KENNEDY SENIOR HIGH SCHOOL<br>Enrollment: 370
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6fc7e1273bd2d5c4b70189e553435098 = L.circleMarker(
+                [42.9306, -78.6707],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_6fc7e1273bd2d5c4b70189e553435098.bindTooltip(
+                `<div>
+                     LANCASTER HIGH SCHOOL<br>Enrollment: 1,652
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f45b33c8d74588c8e24df91364812fd3 = L.circleMarker(
+                [42.9367, -78.7502],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_f45b33c8d74588c8e24df91364812fd3.bindTooltip(
+                `<div>
+                     MARYVALE HIGH SCHOOL<br>Enrollment: 615
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dea44d27bd04b53b86224020a4130113 = L.circleMarker(
+                [42.9664, -78.7317],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_dea44d27bd04b53b86224020a4130113.bindTooltip(
+                `<div>
+                     WILLIAMSVILLE SOUTH HIGH SCHOOL<br>Enrollment: 857
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ac46133a08787d442251f67d26c00b42 = L.circleMarker(
+                [42.9624, -78.7904],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_ac46133a08787d442251f67d26c00b42.bindTooltip(
+                `<div>
+                     AMHERST CENTRAL HIGH SCHOOL<br>Enrollment: 870
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_826a092f1c03de648118d6c83e00bab5 = L.circleMarker(
+                [42.9411, -78.7816],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_826a092f1c03de648118d6c83e00bab5.bindTooltip(
+                `<div>
+                     CLEVELAND HILL HIGH SCHOOL<br>Enrollment: 385
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1a03766f4a1685dc1f8c3ee3d351567d = L.circleMarker(
+                [42.931542, -78.809904],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_1a03766f4a1685dc1f8c3ee3d351567d.bindTooltip(
+                `<div>
+                     FREDERICK OLMSTED #156<br>Enrollment: 904
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cbd4ddf55aa8ae35b7d901640ac89aaf = L.circleMarker(
+                [42.922429, -78.832428],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_cbd4ddf55aa8ae35b7d901640ac89aaf.bindTooltip(
+                `<div>
+                     MATH SCIENCE TECHNOLOGY PREPARATORY SCHOOL AT 197<br>Enrollment: 435
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a452e24b7db235c167f1c2168ac0ba75 = L.circleMarker(
+                [43.044689, -75.873107],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_a452e24b7db235c167f1c2168ac0ba75.bindTooltip(
+                `<div>
+                     CHITTENANGO HIGH SCHOOL<br>Enrollment: 623
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a3e3b441b7c3f5b40b3a651d2f156535 = L.circleMarker(
+                [43.174403, -76.104005],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_a3e3b441b7c3f5b40b3a651d2f156535.bindTooltip(
+                `<div>
+                     CICERO-NORTH SYRACUSE HIGH SCHOOL<br>Enrollment: 1,764
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d3e4bc2b58ca027eab807e748197ebba = L.circleMarker(
+                [43.0578, -76.1191],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_d3e4bc2b58ca027eab807e748197ebba.bindTooltip(
+                `<div>
+                     HENNINGER HIGH SCHOOL<br>Enrollment: 1,499
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b418dfffe798edeec4445ce17e4e4c15 = L.circleMarker(
+                [43.042137, -76.149252],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_b418dfffe798edeec4445ce17e4e4c15.bindTooltip(
+                `<div>
+                     INSTITUTE OF TECHNOLOGY AT SYRACUSE CENTRAL<br>Enrollment: 581
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_584ead8359fd8fff11ec9b4a90021610 = L.circleMarker(
+                [43.0411, -76.0979],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_584ead8359fd8fff11ec9b4a90021610.bindTooltip(
+                `<div>
+                     NOTTINGHAM HIGH SCHOOL<br>Enrollment: 1,226
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_35c3eeb13b0f6623516c553fe96d1ee8 = L.circleMarker(
+                [43.0819, -76.027],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_35c3eeb13b0f6623516c553fe96d1ee8.bindTooltip(
+                `<div>
+                     EAST SYRACUSE MINOA CENTRAL HIGH SCHOOL<br>Enrollment: 1,183
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_515ca22f391551ae0afc481c06e77e7d = L.circleMarker(
+                [43.0197, -76.0455],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_515ca22f391551ae0afc481c06e77e7d.bindTooltip(
+                `<div>
+                     JAMESVILLE-DEWITT HIGH SCHOOL<br>Enrollment: 870
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9c7784a39083ec24cf364b03b6186eeb = L.circleMarker(
+                [43.046176, -76.146549],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_9c7784a39083ec24cf364b03b6186eeb.bindTooltip(
+                `<div>
+                     ONONDAGA CNTY SHERIFF'S DEPT<br>Enrollment: 22
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c7b70e25a9bd1786896a7f3b51b459c6 = L.circleMarker(
+                [43.0096, -75.9605],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_c7b70e25a9bd1786896a7f3b51b459c6.bindTooltip(
+                `<div>
+                     FAYETTEVILLE-MANLIUS SENIOR HIGH SCHOOL<br>Enrollment: 1,416
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4065c9ee3b633d15b1d764fe279a57e2 = L.circleMarker(
+                [43.308, -76.4217],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_4065c9ee3b633d15b1d764fe279a57e2.bindTooltip(
+                `<div>
+                     G RAY BODLEY HIGH SCHOOL<br>Enrollment: 976
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e6ae3be74a024c845d2a78ee75d0fa79 = L.circleMarker(
+                [42.0857, -76.046],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_e6ae3be74a024c845d2a78ee75d0fa79.bindTooltip(
+                `<div>
+                     VESTAL SENIOR HIGH SCHOOL<br>Enrollment: 1,000
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bf71d93433798651869266caab6a8cad = L.circleMarker(
+                [42.1279, -76.0226],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_bf71d93433798651869266caab6a8cad.bindTooltip(
+                `<div>
+                     MAINE-ENDWELL SENIOR HIGH SCHOOL<br>Enrollment: 728
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_26edd13f1f23a2bd0c1d87c287172960 = L.circleMarker(
+                [42.097793, -76.048479],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_26edd13f1f23a2bd0c1d87c287172960.bindTooltip(
+                `<div>
+                     UNION-ENDICOTT HIGH SCHOOL<br>Enrollment: 999
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3839015e96aa669d3e765e95036f888a = L.circleMarker(
+                [42.113031, -76.071453],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_3839015e96aa669d3e765e95036f888a.bindTooltip(
+                `<div>
+                     LINNAEUS W WEST SCHOOL<br>Enrollment: 87
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a8c5f84f45e8b1268de87d10f052a8f6 = L.circleMarker(
+                [43.148354, -76.215009],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_a8c5f84f45e8b1268de87d10f052a8f6.bindTooltip(
+                `<div>
+                     LIVERPOOL HIGH SCHOOL<br>Enrollment: 2,124
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ea690066740323f33f578b0cea997000 = L.circleMarker(
+                [43.053997, -76.192806],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_ea690066740323f33f578b0cea997000.bindTooltip(
+                `<div>
+                     ONTECH CHARTER HIGH SCHOOL<br>Enrollment: 265
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bc1d2692f8099ef0ce134ee73b273a32 = L.circleMarker(
+                [43.4504, -76.5245],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_bc1d2692f8099ef0ce134ee73b273a32.bindTooltip(
+                `<div>
+                     OSWEGO HIGH SCHOOL<br>Enrollment: 1,069
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b1e81627562367e616bf1c455f091a9a = L.circleMarker(
+                [43.0175, -76.1735],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_b1e81627562367e616bf1c455f091a9a.bindTooltip(
+                `<div>
+                     CORCORAN HIGH SCHOOL<br>Enrollment: 1,252
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9a5bc9fc54ac57eba2a26dd121fefc9d = L.circleMarker(
+                [43.04385, -76.17342],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_9a5bc9fc54ac57eba2a26dd121fefc9d.bindTooltip(
+                `<div>
+                     PUBLIC SERVICE LEADERSHIP ACADEMY AT FOWLER<br>Enrollment: 1,075
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_899d76684e9ec7708ef0d43670e21cc9 = L.circleMarker(
+                [43.058, -76.2155],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_899d76684e9ec7708ef0d43670e21cc9.bindTooltip(
+                `<div>
+                     SOLVAY HIGH SCHOOL<br>Enrollment: 458
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9c4e972f845d4e633dd9cbb21ba552d9 = L.circleMarker(
+                [43.0301, -76.2023],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_9c4e972f845d4e633dd9cbb21ba552d9.bindTooltip(
+                `<div>
+                     WESTHILL HIGH SCHOOL<br>Enrollment: 550
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_81fd66f56aeeff17b409b3ce2d244cdc = L.circleMarker(
+                [43.0402, -76.266],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_81fd66f56aeeff17b409b3ce2d244cdc.bindTooltip(
+                `<div>
+                     WEST GENESEE SENIOR HIGH SCHOOL<br>Enrollment: 1,357
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4ee78b854ad298311fa1ca5138e8ca28 = L.circleMarker(
+                [42.889471, -78.876246],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_4ee78b854ad298311fa1ca5138e8ca28.bindTooltip(
+                `<div>
+                     BUFFALO SCHOOL OF CULINARY ARTS AND HOSPITALITY MANAGEMENT<br>Enrollment: 417
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_053ad5b2fff99c3e9a60a707c661d95d = L.circleMarker(
+                [42.9295, -78.8362],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_053ad5b2fff99c3e9a60a707c661d95d.bindTooltip(
+                `<div>
+                     BURGARD HIGH SCHOOL<br>Enrollment: 444
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6ad697e81b0cbf90386ffd98353b5370 = L.circleMarker(
+                [42.90748, -78.836229],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_6ad697e81b0cbf90386ffd98353b5370.bindTooltip(
+                `<div>
+                     EAST COMMUNITY SCHOOL<br>Enrollment: 302
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e9ab0936f724d0325f2e0559cac5f310 = L.circleMarker(
+                [42.890417, -78.875896],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_e9ab0936f724d0325f2e0559cac5f310.bindTooltip(
+                `<div>
+                     EMERSON SCHOOL OF HOSPITALITY<br>Enrollment: 386
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5bc78a4fb26cb6148f6b2d17d2fa8bad = L.circleMarker(
+                [42.915392, -78.835741],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_5bc78a4fb26cb6148f6b2d17d2fa8bad.bindTooltip(
+                `<div>
+                     ERIE COUNTY DETENTION FACILITY<br>Enrollment: 19
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_56abedb9eb34c7b3b34bcfe6f4c16305 = L.circleMarker(
+                [42.8918, -78.8788],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_56abedb9eb34c7b3b34bcfe6f4c16305.bindTooltip(
+                `<div>
+                     HUTCHINSON CENTRAL TECHNICAL HIGH SCHOOL<br>Enrollment: 1,175
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7a593eb0bbe3efabca56b0a36c19d04b = L.circleMarker(
+                [42.904124, -78.885435],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_7a593eb0bbe3efabca56b0a36c19d04b.bindTooltip(
+                `<div>
+                     INTERNATIONAL PREPARATORY SCHOOL (THE)<br>Enrollment: 607
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2b7d44e0cd83c70bb0a67ee211861a16 = L.circleMarker(
+                [42.920865, -78.88473],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_2b7d44e0cd83c70bb0a67ee211861a16.bindTooltip(
+                `<div>
+                     LAFAYETTE INTERNATIONAL SCHOOL<br>Enrollment: 415
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6715a2f329d23145e1b758dafb313054 = L.circleMarker(
+                [42.910905, -78.858948],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_6715a2f329d23145e1b758dafb313054.bindTooltip(
+                `<div>
+                     LEONARDO DA VINCI HIGH SCHOOL<br>Enrollment: 372
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e2fd44bd3b088911e69dbcea79a06af8 = L.circleMarker(
+                [42.943985, -78.832676],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_e2fd44bd3b088911e69dbcea79a06af8.bindTooltip(
+                `<div>
+                     LEWIS J BENNETT HIGH SCHOOL OF INNOVATIVE TECHNOLGY<br>Enrollment: 401
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ac4cbeaa7472f6e2b8277b8a90683dac = L.circleMarker(
+                [42.9381, -78.8798],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_ac4cbeaa7472f6e2b8277b8a90683dac.bindTooltip(
+                `<div>
+                     MCKINLEY VOCATIONAL HIGH SCHOOL<br>Enrollment: 986
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_df29c81eb82dbc7d5fce75cde38febaa = L.circleMarker(
+                [42.943985, -78.832676],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_df29c81eb82dbc7d5fce75cde38febaa.bindTooltip(
+                `<div>
+                     MIDDLE EARLY COLLEGE HIGH SCHOOL<br>Enrollment: 314
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1bf6598c53b32bde58e18ac7d1cc1225 = L.circleMarker(
+                [42.907781, -78.836453],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_1bf6598c53b32bde58e18ac7d1cc1225.bindTooltip(
+                `<div>
+                     PATHWAYS ACADEMY<br>Enrollment: 105
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cf7e3d566248613040a1b6c61d74269e = L.circleMarker(
+                [42.935927, -78.842084],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_cf7e3d566248613040a1b6c61d74269e.bindTooltip(
+                `<div>
+                     RESEARCH LABORATORY HS-BIOINFORMATIC<br>Enrollment: 188
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d337c1cf4244cbcd2066068e447d614d = L.circleMarker(
+                [42.9464, -78.9054],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_d337c1cf4244cbcd2066068e447d614d.bindTooltip(
+                `<div>
+                     RIVERSIDE ACADEMY HIGH SCHOOL<br>Enrollment: 294
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a9a16ec7569b121f9e1eba583e5eb8a3 = L.circleMarker(
+                [42.90907, -78.86511],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_a9a16ec7569b121f9e1eba583e5eb8a3.bindTooltip(
+                `<div>
+                     HEALTH SCIENCES CHARTER SCHOOL<br>Enrollment: 446
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3765aed5492a04cb6c8f2fda505aa3ed = L.circleMarker(
+                [42.9145, -78.8605],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_3765aed5492a04cb6c8f2fda505aa3ed.bindTooltip(
+                `<div>
+                     BUFFALO ACADEMY FOR THE VISUAL & PERFORMING ARTS<br>Enrollment: 566
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6e3d02af3534a1f7576b8195487948bb = L.circleMarker(
+                [42.903, -78.8606],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_6e3d02af3534a1f7576b8195487948bb.bindTooltip(
+                `<div>
+                     CITY HONORS SCHOOL<br>Enrollment: 1,080
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5fb9c9682066c075d1b41328994d5385 = L.circleMarker(
+                [42.956382, -78.841562],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_5fb9c9682066c075d1b41328994d5385.bindTooltip(
+                `<div>
+                     ACADEMY SCHOOL<br>Enrollment: 70
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1654ce2b832bda474d986059ac3aaa81 = L.circleMarker(
+                [42.9903, -78.8341],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_1654ce2b832bda474d986059ac3aaa81.bindTooltip(
+                `<div>
+                     KENMORE EAST SENIOR HIGH SCHOOL<br>Enrollment: 1,127
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_45b1e86fe5f4d24ca57b013b3a8b84b0 = L.circleMarker(
+                [42.9736, -78.8639],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_45b1e86fe5f4d24ca57b013b3a8b84b0.bindTooltip(
+                `<div>
+                     KENMORE WEST SENIOR HIGH SCHOOL<br>Enrollment: 1,358
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2bd53c63ea28ddc2f0d6aabf2304bf25 = L.circleMarker(
+                [43.010067, -78.897679],
+                {"bubblingMouseEvents": true, "color": "#C69214", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#C69214", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_ec31fa4a707934cbf18ce5d22e8c0d59);
+        
+    
+            circle_marker_2bd53c63ea28ddc2f0d6aabf2304bf25.bindTooltip(
+                `<div>
+                     TONAWANDA MIDDLE/HIGH SCHOOL<br>Enrollment: 1,011
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_ec31fa4a707934cbf18ce5d22e8c0d59.addTo(map_77cdeab3db33c338ed406e0ffbfc93ad);
+        
+    
+            var feature_group_898ebf990ffd2f6fd96d467ac0a94726 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_b5e377ecd08ead7c18473e19a4beb8aa = L.circleMarker(
+                [42.943, -76.5452],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_b5e377ecd08ead7c18473e19a4beb8aa.bindTooltip(
+                `<div>
+                     AUBURN JUNIOR HIGH SCHOOL<br>Enrollment: 598
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0f3bc9008e4b6c15b0c96d1a833e54f8 = L.circleMarker(
+                [43.1411, -76.3218],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_0f3bc9008e4b6c15b0c96d1a833e54f8.bindTooltip(
+                `<div>
+                     DONALD S RAY SCHOOL<br>Enrollment: 846
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9c807ada3ea1f160e43509b88c4f28ea = L.circleMarker(
+                [42.1125, -75.8859],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_9c807ada3ea1f160e43509b88c4f28ea.bindTooltip(
+                `<div>
+                     EAST MIDDLE SCHOOL<br>Enrollment: 463
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c250cbf378b531daa5c6fc1ef6937007 = L.circleMarker(
+                [42.0996, -75.9389],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_c250cbf378b531daa5c6fc1ef6937007.bindTooltip(
+                `<div>
+                     WEST MIDDLE SCHOOL<br>Enrollment: 506
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_34d470f653eeb1b7bb511a9c11e85a52 = L.circleMarker(
+                [42.0878, -76.014],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_34d470f653eeb1b7bb511a9c11e85a52.bindTooltip(
+                `<div>
+                     VESTAL MIDDLE SCHOOL<br>Enrollment: 781
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_687030eac9ddf7fdbcc1283d367c679c = L.circleMarker(
+                [42.1362, -75.9617],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_687030eac9ddf7fdbcc1283d367c679c.bindTooltip(
+                `<div>
+                     JOHNSON CITY MIDDLE SCHOOL<br>Enrollment: 500
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ef1c3d3b4f00f2c8cb909c167978f0ea = L.circleMarker(
+                [43.257961, -76.137645],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_ef1c3d3b4f00f2c8cb909c167978f0ea.bindTooltip(
+                `<div>
+                     CENTRAL SQUARE MIDDLE SCHOOL<br>Enrollment: 833
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_16060047cab622c7407277a77427115d = L.circleMarker(
+                [42.955697, -78.790682],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_16060047cab622c7407277a77427115d.bindTooltip(
+                `<div>
+                     AMHERST MIDDLE SCHOOL<br>Enrollment: 623
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a89bb5b952f42515e3b6c9f8930c1f18 = L.circleMarker(
+                [42.9114, -78.7566],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_a89bb5b952f42515e3b6c9f8930c1f18.bindTooltip(
+                `<div>
+                     CHEEKTOWAGA MIDDLE SCHOOL<br>Enrollment: 627
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2d302f297d3ecff145cc5e0409e7691d = L.circleMarker(
+                [42.895373, -78.694759],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_2d302f297d3ecff145cc5e0409e7691d.bindTooltip(
+                `<div>
+                     DEPEW MIDDLE SCHOOL<br>Enrollment: 427
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a9d5f7e2ed04881d7796853e2b140269 = L.circleMarker(
+                [42.8958, -78.6746],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_a9d5f7e2ed04881d7796853e2b140269.bindTooltip(
+                `<div>
+                     LANCASTER MIDDLE SCHOOL<br>Enrollment: 873
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1884525349c0357b8a16b9dd09895961 = L.circleMarker(
+                [42.8792, -78.6524],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_1884525349c0357b8a16b9dd09895961.bindTooltip(
+                `<div>
+                     WILLIAM STREET SCHOOL<br>Enrollment: 1,293
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_99d9d635c4e4a217beb2a380e938a5ea = L.circleMarker(
+                [42.9367, -78.7502],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_99d9d635c4e4a217beb2a380e938a5ea.bindTooltip(
+                `<div>
+                     MARYVALE MIDDLE SCHOOL<br>Enrollment: 478
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_036a9f4cdf92e9ba8c2f9055d76dd6b3 = L.circleMarker(
+                [42.8376, -78.7289],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_036a9f4cdf92e9ba8c2f9055d76dd6b3.bindTooltip(
+                `<div>
+                     EAST MIDDLE SCHOOL<br>Enrollment: 582
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2a35c44c685cd570b610f3f6c48bc842 = L.circleMarker(
+                [42.9762, -78.7423],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_2a35c44c685cd570b610f3f6c48bc842.bindTooltip(
+                `<div>
+                     MILL MIDDLE SCHOOL<br>Enrollment: 774
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_802d907c4c886ebdfb64c01cc2a69ca2 = L.circleMarker(
+                [42.9411, -78.7816],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_802d907c4c886ebdfb64c01cc2a69ca2.bindTooltip(
+                `<div>
+                     CLEVELAND HILL MIDDLE SCHOOL<br>Enrollment: 298
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8644c1b0e42ee69c1c9d2e2d9619ce1c = L.circleMarker(
+                [42.8762, -78.775],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_8644c1b0e42ee69c1c9d2e2d9619ce1c.bindTooltip(
+                `<div>
+                     JOHN F KENNEDY MIDDLE SCHOOL<br>Enrollment: 279
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dfa03d17c403b56e93f0ba1017e679d5 = L.circleMarker(
+                [43.086204, -75.875592],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_dfa03d17c403b56e93f0ba1017e679d5.bindTooltip(
+                `<div>
+                     CHITTENANGO MIDDLE SCHOOL<br>Enrollment: 562
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5571a24ff256c2a6b1478dc933d1f203 = L.circleMarker(
+                [43.148172, -76.210323],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_5571a24ff256c2a6b1478dc933d1f203.bindTooltip(
+                `<div>
+                     MORGAN ROAD MIDDLE SCHOOL<br>Enrollment: 485
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cfb2eb9e7e08d5087a6a3ee37b0d33cc = L.circleMarker(
+                [43.160296, -76.096473],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_cfb2eb9e7e08d5087a6a3ee37b0d33cc.bindTooltip(
+                `<div>
+                     GILLETTE ROAD MIDDLE SCHOOL<br>Enrollment: 1,053
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7a540a0d96d46e43d6986af4b155a264 = L.circleMarker(
+                [43.0295, -76.0851],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_7a540a0d96d46e43d6986af4b155a264.bindTooltip(
+                `<div>
+                     JAMESVILLE-DEWITT MIDDLE SCHOOL<br>Enrollment: 736
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f4eabc3ee54b6eec97cbacc560998271 = L.circleMarker(
+                [43.078041, -76.023362],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_f4eabc3ee54b6eec97cbacc560998271.bindTooltip(
+                `<div>
+                     PINE GROVE MIDDLE SCHOOL<br>Enrollment: 672
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_22ddfbd2d205b6da736add33630d87ba = L.circleMarker(
+                [43.101175, -76.150599],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_22ddfbd2d205b6da736add33630d87ba.bindTooltip(
+                `<div>
+                     ROXBORO ROAD MIDDLE SCHOOL<br>Enrollment: 715
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_58a357b9b185d7f6230f6e7f54fbc93d = L.circleMarker(
+                [43.0744, -76.1485],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_58a357b9b185d7f6230f6e7f54fbc93d.bindTooltip(
+                `<div>
+                     GRANT MIDDLE SCHOOL<br>Enrollment: 608
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_65660eb835ac5850707873b00c4a1700 = L.circleMarker(
+                [43.0653, -76.1255],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_65660eb835ac5850707873b00c4a1700.bindTooltip(
+                `<div>
+                     LINCOLN MIDDLE SCHOOL<br>Enrollment: 508
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3becb840a3e38e2a29da560eb802f6a7 = L.circleMarker(
+                [43.044698, -76.165126],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_3becb840a3e38e2a29da560eb802f6a7.bindTooltip(
+                `<div>
+                     SYRACUSE STEM AT BLODGETT<br>Enrollment: 369
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e36d4353264e5a2bc39f7879848c9c4b = L.circleMarker(
+                [42.9963, -75.9568],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_e36d4353264e5a2bc39f7879848c9c4b.bindTooltip(
+                `<div>
+                     EAGLE HILL MIDDLE SCHOOL<br>Enrollment: 626
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5c0652f2c81581cb186d9563985d5548 = L.circleMarker(
+                [43.0227, -76.0019],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_5c0652f2c81581cb186d9563985d5548.bindTooltip(
+                `<div>
+                     WELLWOOD MIDDLE SCHOOL<br>Enrollment: 652
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1a3cc20c12cd239bed1d5b77ddb6ab79 = L.circleMarker(
+                [43.3022, -76.42],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_1a3cc20c12cd239bed1d5b77ddb6ab79.bindTooltip(
+                `<div>
+                     FULTON JUNIOR HIGH SCHOOL<br>Enrollment: 500
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b83c8fa66ed46b29088a0fd28a59cf7a = L.circleMarker(
+                [42.097606, -76.061905],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_b83c8fa66ed46b29088a0fd28a59cf7a.bindTooltip(
+                `<div>
+                     JENNIE F SNAPP MIDDLE SCHOOL<br>Enrollment: 822
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_53c8762d6119d4ecfedb8141c5bb345b = L.circleMarker(
+                [42.1348, -76.0248],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_53c8762d6119d4ecfedb8141c5bb345b.bindTooltip(
+                `<div>
+                     MAINE-ENDWELL MIDDLE SCHOOL<br>Enrollment: 564
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_23670ad4e85b3ec05ff2c1509d40f320 = L.circleMarker(
+                [43.094389, -76.182824],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_23670ad4e85b3ec05ff2c1509d40f320.bindTooltip(
+                `<div>
+                     CHESTNUT HILL MIDDLE SCHOOL<br>Enrollment: 399
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8941bccf9f8a5375437c756636bdf6e5 = L.circleMarker(
+                [43.111634, -76.21641],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_8941bccf9f8a5375437c756636bdf6e5.bindTooltip(
+                `<div>
+                     LIVERPOOL MIDDLE SCHOOL<br>Enrollment: 313
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d4d98549c09c612dae4a69304fddb6a0 = L.circleMarker(
+                [43.17464, -76.224021],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_d4d98549c09c612dae4a69304fddb6a0.bindTooltip(
+                `<div>
+                     SOULE ROAD MIDDLE SCHOOL<br>Enrollment: 373
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b27b4d32c1e5c8ea3c6d14669ce50089 = L.circleMarker(
+                [43.092756, -76.249993],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_b27b4d32c1e5c8ea3c6d14669ce50089.bindTooltip(
+                `<div>
+                     SOLVAY MIDDLE SCHOOL<br>Enrollment: 438
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a041610f3e4c1b44e286588f568b6c48 = L.circleMarker(
+                [43.4306, -76.5041],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_a041610f3e4c1b44e286588f568b6c48.bindTooltip(
+                `<div>
+                     OSWEGO MIDDLE SCHOOL<br>Enrollment: 566
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_24093bea77518790f3935c6bfb9f44bd = L.circleMarker(
+                [43.0073, -76.1812],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_24093bea77518790f3935c6bfb9f44bd.bindTooltip(
+                `<div>
+                     ONONDAGA HILL MIDDLE SCHOOL<br>Enrollment: 554
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fe51900804632db967a1977112894188 = L.circleMarker(
+                [42.9967, -76.1458],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_fe51900804632db967a1977112894188.bindTooltip(
+                `<div>
+                     CLARY MIDDLE SCHOOL<br>Enrollment: 275
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5fa54c8da9712c78964a00e2ff10891c = L.circleMarker(
+                [42.998623, -76.145614],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_5fa54c8da9712c78964a00e2ff10891c.bindTooltip(
+                `<div>
+                     EXPEDITIONARY LEARNING MIDDLE SCHOOL<br>Enrollment: 170
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ffcca9d6ecbcb5110ce31298e273b591 = L.circleMarker(
+                [43.019434, -76.150715],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_ffcca9d6ecbcb5110ce31298e273b591.bindTooltip(
+                `<div>
+                     BRIGHTON ACADEMY<br>Enrollment: 342
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b2c611f3e479e05dc151fb8288c76f02 = L.circleMarker(
+                [43.044112, -76.271504],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_b2c611f3e479e05dc151fb8288c76f02.bindTooltip(
+                `<div>
+                     WEST GENESEE INTERMEDIATE SCHOOL<br>Enrollment: 686
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_21eccf4d529ae25ed3a57fb0679dc6bd = L.circleMarker(
+                [42.972903, -78.832932],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_21eccf4d529ae25ed3a57fb0679dc6bd.bindTooltip(
+                `<div>
+                     BEN FRANKLIN MIDDLE SCHOOL<br>Enrollment: 626
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_051cc6db024b2bbed2fa1a7842b625f0 = L.circleMarker(
+                [42.982441, -78.863791],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_051cc6db024b2bbed2fa1a7842b625f0.bindTooltip(
+                `<div>
+                     HERBERT HOOVER MIDDLE SCHOOL<br>Enrollment: 758
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_58b3ef69586092b4cb970237cfd4172a = L.circleMarker(
+                [42.9339, -78.842247],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_58b3ef69586092b4cb970237cfd4172a.bindTooltip(
+                `<div>
+                     BUFFALO COLLEGIATE CHARTER SCHOOL<br>Enrollment: 231
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_789c2562f0ae4e5f2fb3f4dc0a473bf3 = L.circleMarker(
+                [42.992, -78.8093],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#000000", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1, "radius": 6, "stroke": true, "weight": 1.3}
+            ).addTo(feature_group_898ebf990ffd2f6fd96d467ac0a94726);
+        
+    
+            circle_marker_789c2562f0ae4e5f2fb3f4dc0a473bf3.bindTooltip(
+                `<div>
+                     SWEET HOME MIDDLE SCHOOL<br>Enrollment: 768
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_898ebf990ffd2f6fd96d467ac0a94726.addTo(map_77cdeab3db33c338ed406e0ffbfc93ad);
+        
+    
+            var layer_control_6b637de211b72d978c25b7d32b3bb8b9_layers = {
+                base_layers : {
+                    "cartodbpositron" : tile_layer_dff085c7f7137820eec688bd8e041ae2,
+                },
+                overlays :  {
+                    "Empower FCU Locations (21)" : feature_group_2a75bdab816529cc888897b6b1830030,
+                    "High Schools (59)" : feature_group_ec31fa4a707934cbf18ce5d22e8c0d59,
+                    "Middle Schools (45)" : feature_group_898ebf990ffd2f6fd96d467ac0a94726,
+                },
+            };
+            let layer_control_6b637de211b72d978c25b7d32b3bb8b9 = L.control.layers(
+                layer_control_6b637de211b72d978c25b7d32b3bb8b9_layers.base_layers,
+                layer_control_6b637de211b72d978c25b7d32b3bb8b9_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_77cdeab3db33c338ed406e0ffbfc93ad);
+
+        
+    
+            map_77cdeab3db33c338ed406e0ffbfc93ad.fitBounds(
+                [[42.0857, -78.9054], [43.463344, -74.54472]],
+                {}
+            );
+        
+</script>
+</html>
